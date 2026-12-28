@@ -1,0 +1,10 @@
+{
+  "kind": "evm_contracts",
+  "contracts": [
+    {
+      "contract": "TimeLockMerkleDropH23",
+      "constructorArgs": []
+    }
+  ],
+  "notes": "Contracts-only Sepolia deployment of TimeLockMerkleDropH23 (symbol TLMD23, totalSupply 0): Hour 23 of 24 in the Secret Santa (#simsanta) hourly Time-Lock Merkle Drop for cee.wtf, 'Hour 23 - Injective Leaf Binding: Same Proof Cannot Forge Two Leaves'. A single standalone Solidity 0.8.24 contract with a nonpayable zero-argument constructor that never reads block.timestamp and never reverts. Immutable constants are baked into the source: DROP_HOUR = 23, UNLOCK_AT = 1798732800 (2026-12-31T16:00:00Z), EXPIRES_AT = 1798819200 (2027-01-01T16:00:00Z, exactly 86400 seconds later), MERKLE_ROOT = 0x95a9da20f8f40f9111b36cfeb8a1b551ddd12b9e43faa813f9176dea8491bed5. claim(index, leaf, proof) reverts NotYetUnlocked before UNLOCK_AT, DropExpired at or after EXPIRES_AT, AlreadyClaimed for a used index and InvalidProof when OpenZeppelin MerkleProof.verify fails; on success it sets the index in a packed bitmap, records claimant and uint64 claim time, and emits DropClaimed. Views: symbol, totalSupply, isWindowOpen, isClaimed, claimRecord, verifyLeaf. The only privileged function is sweepAfterExpiry(address payable to), guarded by OpenZeppelin ReentrancyGuard, callable only by the owner and only when block.timestamp >= EXPIRES_AT, moving any optional native ETH donations. The owner is a source constant equal to the launch owner 0x293a101C65A367263141E0F354f1c6fCD190CEf3; the factory (msg.sender) and tx.origin receive no authority. No pausing, proxy, upgrade, token minting, protocol token or fees. Deployment sends zero ETH and makes no initialization call."
+}
