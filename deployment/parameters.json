@@ -1,0 +1,53 @@
+{
+  "status": "prepared_for_launch_service_not_broadcast",
+  "chain": "Sepolia",
+  "chainId": 11155111,
+  "contract": "TimeLockMerkleDropH23",
+  "source": "src/TimeLockMerkleDropH23.sol",
+  "constructorArgs": [],
+  "deploymentValueWei": "0",
+  "owner": "0x293a101C65A367263141E0F354f1c6fCD190CEf3",
+  "compiler": "0.8.24+commit.e11b9ed9",
+  "evmVersion": "shanghai",
+  "optimizer": {
+    "enabled": true,
+    "runs": 200
+  },
+  "bytecodeHash": "none",
+  "constants": {
+    "DROP_HOUR": 23,
+    "UNLOCK_AT": 1798732800,
+    "EXPIRES_AT": 1798819200,
+    "MERKLE_ROOT": "0x95a9da20f8f40f9111b36cfeb8a1b551ddd12b9e43faa813f9176dea8491bed5"
+  },
+  "symbol": "TLMD23",
+  "totalSupply": "0",
+  "contractAddress": null,
+  "transactionHash": null,
+  "recipientDataset": null,
+  "recipientProofsVerified": false,
+  "bytecode": {
+    "creation": {
+      "file": "TimeLockMerkleDropH23.creation.hex",
+      "bytes": 2420,
+      "sha256": "19e9ff4eb51aa95a080a98b0d5111a31e22539e3b6d80100bb116c59e362c6ef"
+    },
+    "runtime": {
+      "file": "TimeLockMerkleDropH23.runtime.hex",
+      "bytes": 2387,
+      "sha256": "e089344248c2f555c70088d14d23561c1378317e955aa7e9d23ad7f7722ff9d7"
+    }
+  },
+  "sourceSha256": {
+    "lib/openzeppelin-contracts/contracts/utils/ReentrancyGuard.sol": "8d0bac508a25133c9ff80206f65164cef959ec084645d1e7b06050c2971ae0fc",
+    "lib/openzeppelin-contracts/contracts/utils/cryptography/MerkleProof.sol": "0c9a003ecff0f1fde559be648d43360000493d35666bf9221ff83f3bf3ddbccb",
+    "src/TimeLockMerkleDropH23.sol": "4f5fd72c47c7d61d4b55ee6d464bf9d31874b57734db6f3b2520c8199e812a86"
+  },
+  "notes": [
+    "The launch service supplies the manifest and performs deployment after review.",
+    "No broadcast, deployed address, transaction receipt, or recipient dataset is claimed.",
+    "The fixed owner comes from the brief; the factory and transaction origin receive no authority.",
+    "No recipient tree or nonempty proof for the fixed root was supplied.",
+    "No deployment information or recipient proof data was fabricated."
+  ]
+}
