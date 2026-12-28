@@ -38,11 +38,7 @@ interface IERC7540Operator {
 /// https://eips.ethereum.org/EIPS/eip-7540
 interface IERC7540Deposit is IERC7540Operator {
     event DepositRequest(
-        address indexed controller,
-        address indexed owner,
-        uint256 indexed requestId,
-        address sender,
-        uint256 assets
+        address indexed controller, address indexed owner, uint256 indexed requestId, address sender, uint256 assets
     );
     /**
      * @dev Transfers assets from sender into the Vault and submits a Request for asynchronous deposit.
@@ -59,9 +55,7 @@ interface IERC7540Deposit is IERC7540Operator {
      * NOTE: most implementations will require pre-approval of the Vault with the Vault's underlying asset token.
      */
 
-    function requestDeposit(uint256 assets, address controller, address owner)
-        external
-        returns (uint256 requestId);
+    function requestDeposit(uint256 assets, address controller, address owner) external returns (uint256 requestId);
 
     /**
      * @dev Returns the amount of requested assets in Pending state.
@@ -108,11 +102,7 @@ interface IERC7540Deposit is IERC7540Operator {
 /// https://eips.ethereum.org/EIPS/eip-7540
 interface IERC7540Redeem is IERC7540Operator {
     event RedeemRequest(
-        address indexed controller,
-        address indexed owner,
-        uint256 indexed requestId,
-        address sender,
-        uint256 assets
+        address indexed controller, address indexed owner, uint256 indexed requestId, address sender, uint256 assets
     );
 
     /**
@@ -128,9 +118,7 @@ interface IERC7540Redeem is IERC7540Operator {
      *
      * NOTE: most implementations will require pre-approval of the Vault with the Vault's share token.
      */
-    function requestRedeem(uint256 shares, address controller, address owner)
-        external
-        returns (uint256 requestId);
+    function requestRedeem(uint256 shares, address controller, address owner) external returns (uint256 requestId);
 
     /**
      * @dev Returns the amount of requested shares in Pending state.

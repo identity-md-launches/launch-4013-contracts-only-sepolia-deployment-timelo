@@ -41,9 +41,7 @@ interface IERC6909 is IERC165 {
 
     /// @dev Transfers `amount` of token type `id` from `sender` to `receiver`.
     /// Must return true.
-    function transferFrom(address sender, address receiver, uint256 id, uint256 amount)
-        external
-        returns (bool);
+    function transferFrom(address sender, address receiver, uint256 id, uint256 amount) external returns (bool);
 }
 
 /// @dev Optional extension of {IERC6909} that adds metadata functions.

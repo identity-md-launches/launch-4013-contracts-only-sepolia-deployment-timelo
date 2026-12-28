@@ -84,11 +84,7 @@ abstract contract StdAssertions {
         vm.assertEqDecimal(left, right, decimals);
     }
 
-    function assertEqDecimal(uint256 left, uint256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertEqDecimal(uint256 left, uint256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertEqDecimal(left, right, decimals, err);
     }
 
@@ -104,11 +100,7 @@ abstract contract StdAssertions {
         vm.assertEqDecimal(left, right, decimals);
     }
 
-    function assertEqDecimal(int256 left, int256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertEqDecimal(int256 left, int256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertEqDecimal(left, right, decimals, err);
     }
 
@@ -164,11 +156,7 @@ abstract contract StdAssertions {
         vm.assertEq(left, right);
     }
 
-    function assertEq(uint256[] memory left, uint256[] memory right, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertEq(uint256[] memory left, uint256[] memory right, string memory err) internal pure virtual {
         vm.assertEq(left, right, err);
     }
 
@@ -184,11 +172,7 @@ abstract contract StdAssertions {
         vm.assertEq(left, right);
     }
 
-    function assertEq(address[] memory left, address[] memory right, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertEq(address[] memory left, address[] memory right, string memory err) internal pure virtual {
         vm.assertEq(left, right, err);
     }
 
@@ -196,11 +180,7 @@ abstract contract StdAssertions {
         vm.assertEq(left, right);
     }
 
-    function assertEq(bytes32[] memory left, bytes32[] memory right, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertEq(bytes32[] memory left, bytes32[] memory right, string memory err) internal pure virtual {
         vm.assertEq(left, right, err);
     }
 
@@ -265,11 +245,7 @@ abstract contract StdAssertions {
         vm.assertNotEqDecimal(left, right, decimals);
     }
 
-    function assertNotEqDecimal(int256 left, int256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertNotEqDecimal(int256 left, int256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertNotEqDecimal(left, right, decimals, err);
     }
 
@@ -325,11 +301,7 @@ abstract contract StdAssertions {
         vm.assertNotEq(left, right);
     }
 
-    function assertNotEq(uint256[] memory left, uint256[] memory right, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertNotEq(uint256[] memory left, uint256[] memory right, string memory err) internal pure virtual {
         vm.assertNotEq(left, right, err);
     }
 
@@ -337,11 +309,7 @@ abstract contract StdAssertions {
         vm.assertNotEq(left, right);
     }
 
-    function assertNotEq(int256[] memory left, int256[] memory right, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertNotEq(int256[] memory left, int256[] memory right, string memory err) internal pure virtual {
         vm.assertNotEq(left, right, err);
     }
 
@@ -349,11 +317,7 @@ abstract contract StdAssertions {
         vm.assertNotEq(left, right);
     }
 
-    function assertNotEq(address[] memory left, address[] memory right, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertNotEq(address[] memory left, address[] memory right, string memory err) internal pure virtual {
         vm.assertNotEq(left, right, err);
     }
 
@@ -361,11 +325,7 @@ abstract contract StdAssertions {
         vm.assertNotEq(left, right);
     }
 
-    function assertNotEq(bytes32[] memory left, bytes32[] memory right, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertNotEq(bytes32[] memory left, bytes32[] memory right, string memory err) internal pure virtual {
         vm.assertNotEq(left, right, err);
     }
 
@@ -373,11 +333,7 @@ abstract contract StdAssertions {
         vm.assertNotEq(left, right);
     }
 
-    function assertNotEq(string[] memory left, string[] memory right, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertNotEq(string[] memory left, string[] memory right, string memory err) internal pure virtual {
         vm.assertNotEq(left, right, err);
     }
 
@@ -401,11 +357,7 @@ abstract contract StdAssertions {
         vm.assertLtDecimal(left, right, decimals);
     }
 
-    function assertLtDecimal(uint256 left, uint256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertLtDecimal(uint256 left, uint256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertLtDecimal(left, right, decimals, err);
     }
 
@@ -421,11 +373,7 @@ abstract contract StdAssertions {
         vm.assertLtDecimal(left, right, decimals);
     }
 
-    function assertLtDecimal(int256 left, int256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertLtDecimal(int256 left, int256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertLtDecimal(left, right, decimals, err);
     }
 
@@ -441,11 +389,7 @@ abstract contract StdAssertions {
         vm.assertGtDecimal(left, right, decimals);
     }
 
-    function assertGtDecimal(uint256 left, uint256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertGtDecimal(uint256 left, uint256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertGtDecimal(left, right, decimals, err);
     }
 
@@ -461,11 +405,7 @@ abstract contract StdAssertions {
         vm.assertGtDecimal(left, right, decimals);
     }
 
-    function assertGtDecimal(int256 left, int256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertGtDecimal(int256 left, int256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertGtDecimal(left, right, decimals, err);
     }
 
@@ -481,11 +421,7 @@ abstract contract StdAssertions {
         vm.assertLeDecimal(left, right, decimals);
     }
 
-    function assertLeDecimal(uint256 left, uint256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertLeDecimal(uint256 left, uint256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertLeDecimal(left, right, decimals, err);
     }
 
@@ -501,11 +437,7 @@ abstract contract StdAssertions {
         vm.assertLeDecimal(left, right, decimals);
     }
 
-    function assertLeDecimal(int256 left, int256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertLeDecimal(int256 left, int256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertLeDecimal(left, right, decimals, err);
     }
 
@@ -521,11 +453,7 @@ abstract contract StdAssertions {
         vm.assertGeDecimal(left, right, decimals);
     }
 
-    function assertGeDecimal(uint256 left, uint256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertGeDecimal(uint256 left, uint256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertGeDecimal(left, right, decimals, err);
     }
 
@@ -541,11 +469,7 @@ abstract contract StdAssertions {
         vm.assertGeDecimal(left, right, decimals);
     }
 
-    function assertGeDecimal(int256 left, int256 right, uint256 decimals, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertGeDecimal(int256 left, int256 right, uint256 decimals, string memory err) internal pure virtual {
         vm.assertGeDecimal(left, right, decimals, err);
     }
 
@@ -583,11 +507,7 @@ abstract contract StdAssertions {
         vm.assertApproxEqAbs(left, right, maxDelta);
     }
 
-    function assertApproxEqAbs(int256 left, int256 right, uint256 maxDelta, string memory err)
-        internal
-        pure
-        virtual
-    {
+    function assertApproxEqAbs(int256 left, int256 right, uint256 maxDelta, string memory err) internal pure virtual {
         vm.assertApproxEqAbs(left, right, maxDelta, err);
     }
 
@@ -599,13 +519,11 @@ abstract contract StdAssertions {
         vm.assertApproxEqAbsDecimal(left, right, maxDelta, decimals);
     }
 
-    function assertApproxEqAbsDecimal(
-        int256 left,
-        int256 right,
-        uint256 maxDelta,
-        uint256 decimals,
-        string memory err
-    ) internal pure virtual {
+    function assertApproxEqAbsDecimal(int256 left, int256 right, uint256 maxDelta, uint256 decimals, string memory err)
+        internal
+        pure
+        virtual
+    {
         vm.assertApproxEqAbsDecimal(left, right, maxDelta, decimals, err);
     }
 
@@ -613,11 +531,7 @@ abstract contract StdAssertions {
         uint256 left,
         uint256 right,
         uint256 maxPercentDelta // An 18 decimal fixed point number, where 1e18 == 100%
-    )
-        internal
-        pure
-        virtual
-    {
+    ) internal pure virtual {
         vm.assertApproxEqRel(left, right, maxPercentDelta);
     }
 
@@ -626,11 +540,7 @@ abstract contract StdAssertions {
         uint256 right,
         uint256 maxPercentDelta, // An 18 decimal fixed point number, where 1e18 == 100%
         string memory err
-    )
-        internal
-        pure
-        virtual
-    {
+    ) internal pure virtual {
         vm.assertApproxEqRel(left, right, maxPercentDelta, err);
     }
 
@@ -662,11 +572,7 @@ abstract contract StdAssertions {
         int256 right,
         uint256 maxPercentDelta, // An 18 decimal fixed point number, where 1e18 == 100%
         string memory err
-    )
-        internal
-        pure
-        virtual
-    {
+    ) internal pure virtual {
         vm.assertApproxEqRel(left, right, maxPercentDelta, err);
     }
 
@@ -721,12 +627,10 @@ abstract contract StdAssertions {
         assertEqCall(targetA, callDataA, targetB, callDataB, true);
     }
 
-    function assertEqCall(
-        address target,
-        bytes memory callDataA,
-        bytes memory callDataB,
-        bool strictRevertData
-    ) internal virtual {
+    function assertEqCall(address target, bytes memory callDataA, bytes memory callDataB, bool strictRevertData)
+        internal
+        virtual
+    {
         assertEqCall(target, callDataA, target, callDataB, strictRevertData);
     }
 

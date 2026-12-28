@@ -15,7 +15,8 @@ Sources were obtained from the tagged upstream archives:
 
 `dependencies.lock.json` records SHA-256 digests of the downloaded archives and every
 vendored file. `python3 scripts/check_delivery.py` checks the delivered copies against
-those recorded file hashes. Archives are not needed or shipped. The production
+those recorded file hashes. `foundry.toml` lists `lib/` under `[fmt] ignore`: do not
+format the vendored files, or they stop matching the lock. Archives are not needed or shipped. The production
 contract uses only OpenZeppelin's internal proof verification and inherited guard;
 its creation bytecode has no library-link placeholders.
 

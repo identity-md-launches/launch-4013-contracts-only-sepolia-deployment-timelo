@@ -67,20 +67,13 @@ abstract contract StdChains {
 
     // The RPC URL will be fetched from config or defaultRpcUrls if possible.
     function getChain(string memory chainAlias) internal virtual returns (Chain memory chain) {
-        require(
-            bytes(chainAlias).length != 0,
-            "StdChains getChain(string): Chain alias cannot be the empty string."
-        );
+        require(bytes(chainAlias).length != 0, "StdChains getChain(string): Chain alias cannot be the empty string.");
 
         initializeStdChains();
         chain = chains[chainAlias];
         require(
             chain.chainId != 0,
-            string(
-                abi.encodePacked(
-                    "StdChains getChain(string): Chain with alias \"", chainAlias, "\" not found."
-                )
-            )
+            string(abi.encodePacked("StdChains getChain(string): Chain with alias \"", chainAlias, "\" not found."))
         );
 
         chain = getChainWithUpdatedRpcUrl(chainAlias, chain);
@@ -95,11 +88,7 @@ abstract contract StdChains {
 
         require(
             chain.chainId != 0,
-            string(
-                abi.encodePacked(
-                    "StdChains getChain(uint256): Chain with ID ", vm.toString(chainId), " not found."
-                )
-            )
+            string(abi.encodePacked("StdChains getChain(uint256): Chain with ID ", vm.toString(chainId), " not found."))
         );
 
         chain = getChainWithUpdatedRpcUrl(chainAlias, chain);
@@ -176,9 +165,8 @@ abstract contract StdChains {
                 }
                 // Distinguish 'not found' from 'cannot read'
                 // The upstream error thrown by forge for failing cheats changed so we check both the old and new versions
-                bytes memory oldNotFoundError = abi.encodeWithSignature(
-                    "CheatCodeError", string(abi.encodePacked("invalid rpc url ", chainAlias))
-                );
+                bytes memory oldNotFoundError =
+                    abi.encodeWithSignature("CheatCodeError", string(abi.encodePacked("invalid rpc url ", chainAlias)));
                 bytes memory newNotFoundError = abi.encodeWithSignature(
                     "CheatcodeError(string)", string(abi.encodePacked("invalid rpc url: ", chainAlias))
                 );
@@ -210,34 +198,24 @@ abstract contract StdChains {
         setChainWithDefaultRpcUrl("anvil", ChainData("Anvil", 31337, "http://127.0.0.1:8545"));
         setChainWithDefaultRpcUrl("mainnet", ChainData("Mainnet", 1, "https://eth.llamarpc.com"));
         setChainWithDefaultRpcUrl(
-            "sepolia",
-            ChainData("Sepolia", 11155111, "https://sepolia.infura.io/v3/b9794ad1ddf84dfb8c34d6bb5dca2001")
+            "sepolia", ChainData("Sepolia", 11155111, "https://sepolia.infura.io/v3/b9794ad1ddf84dfb8c34d6bb5dca2001")
         );
-        setChainWithDefaultRpcUrl(
-            "holesky", ChainData("Holesky", 17000, "https://rpc.holesky.ethpandaops.io")
-        );
+        setChainWithDefaultRpcUrl("holesky", ChainData("Holesky", 17000, "https://rpc.holesky.ethpandaops.io"));
         setChainWithDefaultRpcUrl("hoodi", ChainData("Hoodi", 560048, "https://rpc.hoodi.ethpandaops.io"));
         setChainWithDefaultRpcUrl("optimism", ChainData("Optimism", 10, "https://mainnet.optimism.io"));
         setChainWithDefaultRpcUrl(
             "optimism_sepolia", ChainData("Optimism Sepolia", 11155420, "https://sepolia.optimism.io")
         );
+        setChainWithDefaultRpcUrl("arbitrum_one", ChainData("Arbitrum One", 42161, "https://arb1.arbitrum.io/rpc"));
         setChainWithDefaultRpcUrl(
-            "arbitrum_one", ChainData("Arbitrum One", 42161, "https://arb1.arbitrum.io/rpc")
+            "arbitrum_one_sepolia", ChainData("Arbitrum One Sepolia", 421614, "https://sepolia-rollup.arbitrum.io/rpc")
         );
-        setChainWithDefaultRpcUrl(
-            "arbitrum_one_sepolia",
-            ChainData("Arbitrum One Sepolia", 421614, "https://sepolia-rollup.arbitrum.io/rpc")
-        );
-        setChainWithDefaultRpcUrl(
-            "arbitrum_nova", ChainData("Arbitrum Nova", 42170, "https://nova.arbitrum.io/rpc")
-        );
+        setChainWithDefaultRpcUrl("arbitrum_nova", ChainData("Arbitrum Nova", 42170, "https://nova.arbitrum.io/rpc"));
         setChainWithDefaultRpcUrl("polygon", ChainData("Polygon", 137, "https://polygon-rpc.com"));
         setChainWithDefaultRpcUrl(
             "polygon_amoy", ChainData("Polygon Amoy", 80002, "https://rpc-amoy.polygon.technology")
         );
-        setChainWithDefaultRpcUrl(
-            "avalanche", ChainData("Avalanche", 43114, "https://api.avax.network/ext/bc/C/rpc")
-        );
+        setChainWithDefaultRpcUrl("avalanche", ChainData("Avalanche", 43114, "https://api.avax.network/ext/bc/C/rpc"));
         setChainWithDefaultRpcUrl(
             "avalanche_fuji", ChainData("Avalanche Fuji", 43113, "https://api.avax-test.network/ext/bc/C/rpc")
         );
@@ -248,50 +226,32 @@ abstract contract StdChains {
             "bnb_smart_chain_testnet",
             ChainData("BNB Smart Chain Testnet", 97, "https://rpc.ankr.com/bsc_testnet_chapel")
         );
-        setChainWithDefaultRpcUrl(
-            "gnosis_chain", ChainData("Gnosis Chain", 100, "https://rpc.gnosischain.com")
-        );
+        setChainWithDefaultRpcUrl("gnosis_chain", ChainData("Gnosis Chain", 100, "https://rpc.gnosischain.com"));
         setChainWithDefaultRpcUrl("moonbeam", ChainData("Moonbeam", 1284, "https://rpc.api.moonbeam.network"));
         setChainWithDefaultRpcUrl(
             "moonriver", ChainData("Moonriver", 1285, "https://rpc.api.moonriver.moonbeam.network")
         );
-        setChainWithDefaultRpcUrl(
-            "moonbase", ChainData("Moonbase", 1287, "https://rpc.testnet.moonbeam.network")
-        );
-        setChainWithDefaultRpcUrl(
-            "base_sepolia", ChainData("Base Sepolia", 84532, "https://sepolia.base.org")
-        );
+        setChainWithDefaultRpcUrl("moonbase", ChainData("Moonbase", 1287, "https://rpc.testnet.moonbeam.network"));
+        setChainWithDefaultRpcUrl("base_sepolia", ChainData("Base Sepolia", 84532, "https://sepolia.base.org"));
         setChainWithDefaultRpcUrl("base", ChainData("Base", 8453, "https://mainnet.base.org"));
-        setChainWithDefaultRpcUrl(
-            "blast_sepolia", ChainData("Blast Sepolia", 168587773, "https://sepolia.blast.io")
-        );
+        setChainWithDefaultRpcUrl("blast_sepolia", ChainData("Blast Sepolia", 168587773, "https://sepolia.blast.io"));
         setChainWithDefaultRpcUrl("blast", ChainData("Blast", 81457, "https://rpc.blast.io"));
+        setChainWithDefaultRpcUrl("fantom_opera", ChainData("Fantom Opera", 250, "https://rpc.ankr.com/fantom/"));
         setChainWithDefaultRpcUrl(
-            "fantom_opera", ChainData("Fantom Opera", 250, "https://rpc.ankr.com/fantom/")
-        );
-        setChainWithDefaultRpcUrl(
-            "fantom_opera_testnet",
-            ChainData("Fantom Opera Testnet", 4002, "https://rpc.ankr.com/fantom_testnet/")
+            "fantom_opera_testnet", ChainData("Fantom Opera Testnet", 4002, "https://rpc.ankr.com/fantom_testnet/")
         );
         setChainWithDefaultRpcUrl("fraxtal", ChainData("Fraxtal", 252, "https://rpc.frax.com"));
+        setChainWithDefaultRpcUrl("fraxtal_testnet", ChainData("Fraxtal Testnet", 2522, "https://rpc.testnet.frax.com"));
         setChainWithDefaultRpcUrl(
-            "fraxtal_testnet", ChainData("Fraxtal Testnet", 2522, "https://rpc.testnet.frax.com")
+            "berachain_bartio_testnet", ChainData("Berachain bArtio Testnet", 80084, "https://bartio.rpc.berachain.com")
         );
-        setChainWithDefaultRpcUrl(
-            "berachain_bartio_testnet",
-            ChainData("Berachain bArtio Testnet", 80084, "https://bartio.rpc.berachain.com")
-        );
-        setChainWithDefaultRpcUrl(
-            "flare", ChainData("Flare", 14, "https://flare-api.flare.network/ext/C/rpc")
-        );
+        setChainWithDefaultRpcUrl("flare", ChainData("Flare", 14, "https://flare-api.flare.network/ext/C/rpc"));
         setChainWithDefaultRpcUrl(
             "flare_coston2", ChainData("Flare Coston2", 114, "https://coston2-api.flare.network/ext/C/rpc")
         );
 
         setChainWithDefaultRpcUrl("mode", ChainData("Mode", 34443, "https://mode.drpc.org"));
-        setChainWithDefaultRpcUrl(
-            "mode_sepolia", ChainData("Mode Sepolia", 919, "https://sepolia.mode.network")
-        );
+        setChainWithDefaultRpcUrl("mode_sepolia", ChainData("Mode Sepolia", 919, "https://sepolia.mode.network"));
 
         setChainWithDefaultRpcUrl("zora", ChainData("Zora", 7777777, "https://zora.drpc.org"));
         setChainWithDefaultRpcUrl(
@@ -302,13 +262,9 @@ abstract contract StdChains {
         setChainWithDefaultRpcUrl("race_sepolia", ChainData("Race Sepolia", 6806, "https://racemainnet.io"));
 
         setChainWithDefaultRpcUrl("metal", ChainData("Metal", 1750, "https://metall2.drpc.org"));
-        setChainWithDefaultRpcUrl(
-            "metal_sepolia", ChainData("Metal Sepolia", 1740, "https://testnet.rpc.metall2.com")
-        );
+        setChainWithDefaultRpcUrl("metal_sepolia", ChainData("Metal Sepolia", 1740, "https://testnet.rpc.metall2.com"));
 
-        setChainWithDefaultRpcUrl(
-            "binary", ChainData("Binary", 624, "https://rpc.zero.thebinaryholdings.com")
-        );
+        setChainWithDefaultRpcUrl("binary", ChainData("Binary", 624, "https://rpc.zero.thebinaryholdings.com"));
         setChainWithDefaultRpcUrl(
             "binary_sepolia", ChainData("Binary Sepolia", 625, "https://rpc.zero.thebinaryholdings.com")
         );

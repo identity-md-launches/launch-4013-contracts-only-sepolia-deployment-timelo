@@ -23,8 +23,7 @@ library StdConstants {
     address internal constant DEFAULT_TEST_CONTRACT = 0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f;
     /// @dev Deterministic deployment address of the Multicall3 contract.
     /// Taken from https://www.multicall3.com.
-    IMulticall3 internal constant MULTICALL3_ADDRESS =
-        IMulticall3(0xcA11bde05977b3631167028862bE2a173976CA11);
+    IMulticall3 internal constant MULTICALL3_ADDRESS = IMulticall3(0xcA11bde05977b3631167028862bE2a173976CA11);
     /// @dev The order of the secp256k1 curve.
     uint256 internal constant SECP256K1_ORDER =
         115792089237316195423570985008687907852837564279074904382605163141518161494337;

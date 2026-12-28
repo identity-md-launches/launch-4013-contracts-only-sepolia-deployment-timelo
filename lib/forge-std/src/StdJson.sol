@@ -53,11 +53,7 @@ library stdJson {
         return vm.parseJsonBytes32(json, key);
     }
 
-    function readBytes32Array(string memory json, string memory key)
-        internal
-        pure
-        returns (bytes32[] memory)
-    {
+    function readBytes32Array(string memory json, string memory key) internal pure returns (bytes32[] memory) {
         return vm.parseJsonBytes32Array(json, key);
     }
 
@@ -73,11 +69,7 @@ library stdJson {
         return vm.parseJsonAddress(json, key);
     }
 
-    function readAddressArray(string memory json, string memory key)
-        internal
-        pure
-        returns (address[] memory)
-    {
+    function readAddressArray(string memory json, string memory key) internal pure returns (address[] memory) {
         return vm.parseJsonAddressArray(json, key);
     }
 
@@ -97,11 +89,7 @@ library stdJson {
         return vm.parseJsonBytesArray(json, key);
     }
 
-    function readUintOr(string memory json, string memory key, uint256 defaultValue)
-        internal
-        view
-        returns (uint256)
-    {
+    function readUintOr(string memory json, string memory key, uint256 defaultValue) internal view returns (uint256) {
         return keyExists(json, key) ? readUint(json, key) : defaultValue;
     }
 
@@ -113,11 +101,7 @@ library stdJson {
         return keyExists(json, key) ? readUintArray(json, key) : defaultValue;
     }
 
-    function readIntOr(string memory json, string memory key, int256 defaultValue)
-        internal
-        view
-        returns (int256)
-    {
+    function readIntOr(string memory json, string memory key, int256 defaultValue) internal view returns (int256) {
         return keyExists(json, key) ? readInt(json, key) : defaultValue;
     }
 
@@ -177,11 +161,7 @@ library stdJson {
         return keyExists(json, key) ? readAddressArray(json, key) : defaultValue;
     }
 
-    function readBoolOr(string memory json, string memory key, bool defaultValue)
-        internal
-        view
-        returns (bool)
-    {
+    function readBoolOr(string memory json, string memory key, bool defaultValue) internal view returns (bool) {
         return keyExists(json, key) ? readBool(json, key) : defaultValue;
     }
 
@@ -213,10 +193,7 @@ library stdJson {
         return vm.serializeJson(jsonKey, rootObject);
     }
 
-    function serialize(string memory jsonKey, string memory key, bool value)
-        internal
-        returns (string memory)
-    {
+    function serialize(string memory jsonKey, string memory key, bool value) internal returns (string memory) {
         return vm.serializeBool(jsonKey, key, value);
     }
 
@@ -227,10 +204,7 @@ library stdJson {
         return vm.serializeBool(jsonKey, key, value);
     }
 
-    function serialize(string memory jsonKey, string memory key, uint256 value)
-        internal
-        returns (string memory)
-    {
+    function serialize(string memory jsonKey, string memory key, uint256 value) internal returns (string memory) {
         return vm.serializeUint(jsonKey, key, value);
     }
 
@@ -241,10 +215,7 @@ library stdJson {
         return vm.serializeUint(jsonKey, key, value);
     }
 
-    function serialize(string memory jsonKey, string memory key, int256 value)
-        internal
-        returns (string memory)
-    {
+    function serialize(string memory jsonKey, string memory key, int256 value) internal returns (string memory) {
         return vm.serializeInt(jsonKey, key, value);
     }
 
@@ -255,10 +226,7 @@ library stdJson {
         return vm.serializeInt(jsonKey, key, value);
     }
 
-    function serialize(string memory jsonKey, string memory key, address value)
-        internal
-        returns (string memory)
-    {
+    function serialize(string memory jsonKey, string memory key, address value) internal returns (string memory) {
         return vm.serializeAddress(jsonKey, key, value);
     }
 
@@ -269,10 +237,7 @@ library stdJson {
         return vm.serializeAddress(jsonKey, key, value);
     }
 
-    function serialize(string memory jsonKey, string memory key, bytes32 value)
-        internal
-        returns (string memory)
-    {
+    function serialize(string memory jsonKey, string memory key, bytes32 value) internal returns (string memory) {
         return vm.serializeBytes32(jsonKey, key, value);
     }
 
@@ -283,10 +248,7 @@ library stdJson {
         return vm.serializeBytes32(jsonKey, key, value);
     }
 
-    function serialize(string memory jsonKey, string memory key, bytes memory value)
-        internal
-        returns (string memory)
-    {
+    function serialize(string memory jsonKey, string memory key, bytes memory value) internal returns (string memory) {
         return vm.serializeBytes(jsonKey, key, value);
     }
 

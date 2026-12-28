@@ -212,10 +212,7 @@ abstract contract StdCheatsSafe {
         assembly {
             tokenCodeSize := extcodesize(token)
         }
-        require(
-            tokenCodeSize > 0,
-            "StdCheats assumeNotBlacklisted(address,address): Token address is not a contract."
-        );
+        require(tokenCodeSize > 0, "StdCheats assumeNotBlacklisted(address,address): Token address is not a contract.");
 
         bool success;
         bytes memory returnData;
@@ -251,10 +248,7 @@ abstract contract StdCheatsSafe {
         }
     }
 
-    function assumeAddressIsNot(address addr, AddressType addressType1, AddressType addressType2)
-        internal
-        virtual
-    {
+    function assumeAddressIsNot(address addr, AddressType addressType1, AddressType addressType2) internal virtual {
         assumeAddressIsNot(addr, addressType1);
         assumeAddressIsNot(addr, addressType2);
     }
@@ -387,12 +381,7 @@ abstract contract StdCheatsSafe {
         return artifact;
     }
 
-    function rawToConvertedEIPTx1559s(RawTx1559[] memory rawTxs)
-        internal
-        pure
-        virtual
-        returns (Tx1559[] memory)
-    {
+    function rawToConvertedEIPTx1559s(RawTx1559[] memory rawTxs) internal pure virtual returns (Tx1559[] memory) {
         Tx1559[] memory txs = new Tx1559[](rawTxs.length);
         for (uint256 i; i < rawTxs.length; i++) {
             txs[i] = rawToConvertedEIPTx1559(rawTxs[i]);
@@ -460,12 +449,7 @@ abstract contract StdCheatsSafe {
         return rawToConvertedReceipt(rawReceipt);
     }
 
-    function rawToConvertedReceipts(RawReceipt[] memory rawReceipts)
-        internal
-        pure
-        virtual
-        returns (Receipt[] memory)
-    {
+    function rawToConvertedReceipts(RawReceipt[] memory rawReceipts) internal pure virtual returns (Receipt[] memory) {
         Receipt[] memory receipts = new Receipt[](rawReceipts.length);
         for (uint256 i; i < rawReceipts.length; i++) {
             receipts[i] = rawToConvertedReceipt(rawReceipts[i]);
@@ -473,12 +457,7 @@ abstract contract StdCheatsSafe {
         return receipts;
     }
 
-    function rawToConvertedReceipt(RawReceipt memory rawReceipt)
-        internal
-        pure
-        virtual
-        returns (Receipt memory)
-    {
+    function rawToConvertedReceipt(RawReceipt memory rawReceipt) internal pure virtual returns (Receipt memory) {
         Receipt memory receipt;
         receipt.blockHash = rawReceipt.blockHash;
         receipt.to = rawReceipt.to;
@@ -541,11 +520,7 @@ abstract contract StdCheatsSafe {
     }
 
     /// @dev deploy contract with value on construction
-    function deployCode(string memory what, bytes memory args, uint256 val)
-        internal
-        virtual
-        returns (address addr)
-    {
+    function deployCode(string memory what, bytes memory args, uint256 val) internal virtual returns (address addr) {
         bytes memory bytecode = abi.encodePacked(vm.getCode(what), args);
         /// @solidity memory-safe-assembly
         assembly {
@@ -810,8 +785,7 @@ abstract contract StdCheats is StdCheatsSafe {
 
     function dealERC721(address token, address to, uint256 id) internal virtual {
         // check if token id is already minted and the actual owner.
-        (bool successMinted, bytes memory ownerData) =
-            token.staticcall(abi.encodeWithSelector(0x6352211e, id));
+        (bool successMinted, bytes memory ownerData) = token.staticcall(abi.encodeWithSelector(0x6352211e, id));
         require(successMinted, "StdCheats deal(address,address,uint,bool): id not minted.");
 
         // get owner current balance
@@ -824,10 +798,7 @@ abstract contract StdCheats is StdCheatsSafe {
         uint256 toPrevBal = abi.decode(toBalData, (uint256));
 
         // update balances
-        stdstore.target(token)
-            .sig(0x70a08231)
-            .with_key(abi.decode(ownerData, (address)))
-            .checked_write(--fromPrevBal);
+        stdstore.target(token).sig(0x70a08231).with_key(abi.decode(ownerData, (address))).checked_write(--fromPrevBal);
         stdstore.target(token).sig(0x70a08231).with_key(to).checked_write(++toPrevBal);
 
         // update owner
@@ -842,17 +813,11 @@ abstract contract StdCheats is StdCheatsSafe {
         deployCodeTo(what, args, 0, where);
     }
 
-    function deployCodeTo(string memory what, bytes memory args, uint256 value, address where)
-        internal
-        virtual
-    {
+    function deployCodeTo(string memory what, bytes memory args, uint256 value, address where) internal virtual {
         bytes memory creationCode = vm.getCode(what);
         vm.etch(where, abi.encodePacked(creationCode, args));
         (bool success, bytes memory runtimeBytecode) = where.call{value: value}("");
-        require(
-            success,
-            "StdCheats deployCodeTo(string,bytes,uint256,address): Failed to create runtime bytecode."
-        );
+        require(success, "StdCheats deployCodeTo(string,bytes,uint256,address): Failed to create runtime bytecode.");
         vm.etch(where, runtimeBytecode);
     }
 

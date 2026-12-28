@@ -116,6 +116,8 @@ def main():
                 "No broadcast, deployed address, transaction receipt, or recipient dataset is claimed.",
                 "The fixed owner comes from the brief; the factory and transaction origin receive no authority.",
                 "No recipient tree or nonempty proof for the fixed root was supplied.",
+                "claim() rejects an empty proof: the root itself is not claimable, and a tree whose "
+                "only leaf equals the root cannot be claimed.",
                 "No deployment information or recipient proof data was fabricated.",
             ],
         },

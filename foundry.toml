@@ -20,3 +20,5 @@ seed = "0x16274e471948f9e81674c02f8f3497bbc8c7eee40699ff4b43e898a683922a85"
 line_length = 110
 tab_width = 4
 bracket_spacing = false
+# Vendored dependencies stay byte-for-byte identical to the pinned archives (dependencies.lock.json).
+ignore = ["lib/**", "lib/**/*.sol"]

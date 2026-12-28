@@ -26,8 +26,7 @@ library stdStorageSafe {
     event WARNING_UninitedSlot(address who, uint256 slot);
 
     Vm private constant vm = Vm(address(uint160(uint256(keccak256("hevm cheat code")))));
-    uint256 constant UINT256_MAX =
-        115792089237316195423570985008687907853269984665640564039457584007913129639935;
+    uint256 constant UINT256_MAX = 115792089237316195423570985008687907853269984665640564039457584007913129639935;
 
     function sigs(string memory sigStr) internal pure returns (bytes4) {
         return bytes4(keccak256(bytes(sigStr)));
@@ -184,10 +183,7 @@ library stdStorageSafe {
         return self;
     }
 
-    function with_calldata(StdStorage storage self, bytes memory _calldata)
-        internal
-        returns (StdStorage storage)
-    {
+    function with_calldata(StdStorage storage self, bytes memory _calldata) internal returns (StdStorage storage) {
         self._calldata = _calldata;
         return self;
     }
@@ -331,10 +327,7 @@ library stdStorageSafe {
         pure
         returns (bytes32 newValue)
     {
-        return
-            bytes32(
-                (uint256(curValue) & ~getMaskByOffsets(offsetLeft, offsetRight)) | (varValue << offsetRight)
-            );
+        return bytes32((uint256(curValue) & ~getMaskByOffsets(offsetLeft, offsetRight)) | (varValue << offsetRight));
     }
 }
 
@@ -377,10 +370,7 @@ library stdStorage {
         return stdStorageSafe.with_key(self, key);
     }
 
-    function with_calldata(StdStorage storage self, bytes memory _calldata)
-        internal
-        returns (StdStorage storage)
-    {
+    function with_calldata(StdStorage storage self, bytes memory _calldata) internal returns (StdStorage storage) {
         return stdStorageSafe.with_calldata(self, _calldata);
     }
 
@@ -440,8 +430,7 @@ library stdStorage {
             );
         }
         bytes32 curVal = vm.load(who, bytes32(data.slot));
-        bytes32 valToSet =
-            stdStorageSafe.getUpdatedSlotValue(curVal, uint256(set), data.offsetLeft, data.offsetRight);
+        bytes32 valToSet = stdStorageSafe.getUpdatedSlotValue(curVal, uint256(set), data.offsetLeft, data.offsetRight);
 
         vm.store(who, bytes32(data.slot), valToSet);
 

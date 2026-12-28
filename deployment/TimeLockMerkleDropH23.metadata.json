@@ -359,13 +359,16 @@
       "kind": "dev",
       "methods": {
         "claim(uint256,bytes32,bytes32[])": {
-          "details": "Error precedence is time, index, proof. Index and caller are not part of verification."
+          "details": "Error precedence is time, index, proof. Index and caller are not part of verification.      An empty proof is never a claim: OpenZeppelin returns the leaf itself for a zero-length      proof, so without this the public MERKLE_ROOT would pass as a \"leaf\" for any caller.      `verifyLeaf` stays the plain OpenZeppelin check and still answers true for that pair."
         },
         "constructor": {
           "details": "No arguments, external calls, or time-dependent deployment restrictions."
         },
         "sweepAfterExpiry(address)": {
           "details": "Rejects zero/self recipients. An empty balance succeeds without calling the recipient."
+        },
+        "verifyLeaf(bytes32,bytes32[])": {
+          "details": "Exactly `MerkleProof.verify`: it is true for (MERKLE_ROOT, []), which `claim` refuses."
         }
       },
       "title": "TimeLockMerkleDropH23",
@@ -431,11 +434,11 @@
       ]
     },
     "src/TimeLockMerkleDropH23.sol": {
-      "keccak256": "0xa10c88154478621f85e83724d8701b349e06eb42c9fc209b49a7f3a40e88dd11",
+      "keccak256": "0x575ecd594bce2eb70b6e5b8dd788556ba38e3e9be27e7951793bd8903ce984cf",
       "license": "MIT",
       "urls": [
-        "bzz-raw://3835273f6ee52e6b7fe1959bf61e3195095cebdde6f68e37cc119b5470befcc4",
-        "dweb:/ipfs/QmRnQSUj87vSH68JbKuTJvj7AnWxqezrEvEQAhjnVh6G8h"
+        "bzz-raw://479cb4f5554aae558436a2848e00ca5f32f358ef7f5cf2f0f4568a75c0050753",
+        "dweb:/ipfs/QmWVJKJDF4QkLvGj1onSg7fZpP9sZcLJ7S6MXk1oTDtBW1"
       ]
     }
   },

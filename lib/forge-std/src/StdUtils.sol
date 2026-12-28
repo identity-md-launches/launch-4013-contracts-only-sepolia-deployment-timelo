@@ -97,9 +97,7 @@ abstract contract StdUtils {
     /// @dev Compute the address a contract will be deployed at for a given deployer address and nonce
     /// @notice adapted from Solmate implementation (https://github.com/Rari-Capital/solmate/blob/main/src/utils/LibRLP.sol)
     function computeCreateAddress(address deployer, uint256 nonce) internal pure virtual returns (address) {
-        console2_log_StdUtils(
-            "computeCreateAddress is deprecated. Please use vm.computeCreateAddress instead."
-        );
+        console2_log_StdUtils("computeCreateAddress is deprecated. Please use vm.computeCreateAddress instead.");
         return vm.computeCreateAddress(deployer, nonce);
     }
 
@@ -109,17 +107,13 @@ abstract contract StdUtils {
         virtual
         returns (address)
     {
-        console2_log_StdUtils(
-            "computeCreate2Address is deprecated. Please use vm.computeCreate2Address instead."
-        );
+        console2_log_StdUtils("computeCreate2Address is deprecated. Please use vm.computeCreate2Address instead.");
         return vm.computeCreate2Address(salt, initcodeHash, deployer);
     }
 
     /// @dev returns the address of a contract created with CREATE2 using the default CREATE2 deployer
     function computeCreate2Address(bytes32 salt, bytes32 initCodeHash) internal pure returns (address) {
-        console2_log_StdUtils(
-            "computeCreate2Address is deprecated. Please use vm.computeCreate2Address instead."
-        );
+        console2_log_StdUtils("computeCreate2Address is deprecated. Please use vm.computeCreate2Address instead.");
         return vm.computeCreate2Address(salt, initCodeHash);
     }
 
@@ -146,19 +140,14 @@ abstract contract StdUtils {
         assembly {
             tokenCodeSize := extcodesize(token)
         }
-        require(
-            tokenCodeSize > 0,
-            "StdUtils getTokenBalances(address,address[]): Token address is not a contract."
-        );
+        require(tokenCodeSize > 0, "StdUtils getTokenBalances(address,address[]): Token address is not a contract.");
 
         // ABI encode the aggregate call to Multicall3.
         uint256 length = addresses.length;
         IMulticall3.Call[] memory calls = new IMulticall3.Call[](length);
         for (uint256 i = 0; i < length; ++i) {
             // 0x70a08231 = bytes4("balanceOf(address)"))
-            calls[i] = IMulticall3.Call({
-                target: token, callData: abi.encodeWithSelector(0x70a08231, (addresses[i]))
-            });
+            calls[i] = IMulticall3.Call({target: token, callData: abi.encodeWithSelector(0x70a08231, (addresses[i]))});
         }
 
         // Make the aggregate call.

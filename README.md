@@ -51,15 +51,19 @@ python3 scripts/export_deployment.py
 python3 scripts/check_delivery.py
 ```
 
-`forge test` runs 43 unit/fuzz tests, including 1,024 cases for each of ten fuzz
+`forge test` runs 54 unit/fuzz tests, including 1,024 cases for each of twelve fuzz
 tests. `foundry.toml` pins the assignment's seed:
 `0x16274e471948f9e81674c02f8f3497bbc8c7eee40699ff4b43e898a683922a85`.
 Tests require no RPC, environment variables, credentials, FFI, or filesystem
 cheatcodes. Once the pinned compiler is available, source builds and tests require
-no network. No compiler binary is shipped.
+no network. No compiler binary is shipped. `foundry.toml` excludes `lib/` from
+`forge fmt`, so the vendored files stay byte-for-byte equal to the pinned archives
+and `check_delivery.py` can confirm them against `dependencies.lock.json`.
 
 Coverage includes deployment at arbitrary timestamps; factory ownership; runtime
 limits and forbidden opcodes; exact window boundaries and revert precedence;
+rejection of the public root with an empty proof; valid, forged, truncated,
+extended and reordered proofs over test trees of 2 to 33 leaves;
 claim records and event topics; bitmap boundaries including maximum index;
 unauthorized, premature, failed and repeated sweeps; contract recipients; and
 reentrancy from a callback that actually has owner authority.
@@ -74,8 +78,8 @@ See [validation](docs/VALIDATION.md) for results and limits, and
 1. Before unlock: `NotYetUnlocked()`.
 2. At or after expiry: `DropExpired()`.
 3. Index already consumed: `AlreadyClaimed()`.
-4. OpenZeppelin `MerkleProof.verify(proof, MERKLE_ROOT, leaf)` is false:
-   `InvalidProof()`.
+4. `proof` is empty, or OpenZeppelin `MerkleProof.verify(proof, MERKLE_ROOT, leaf)`
+   is false: `InvalidProof()`.
 5. Otherwise set the bitmap bit, store the caller, opaque leaf and timestamp, and
    emit `DropClaimed(23, index, msg.sender, leaf, uint64(block.timestamp))`.
 
@@ -89,14 +93,38 @@ It accepts a caller-supplied hash without checking how that hash was derived.
 Any caller with an accepted leaf/proof can record it at an unused index; uniqueness
 is per index, not per leaf or person. A copied claim may be recorded by another
 caller. The Hour 23 title is not a mathematical proof of injectivity or an
-additional identity rule.
+additional identity rule. What the suite does show is the literal property: for one
+proof, exactly one leaf value verifies.
 
-OpenZeppelin also accepts `leaf == MERKLE_ROOT` with an empty proof. The success
-tests explicitly use that standard behavior on the actual fixed-root contract,
-without modifying its bytecode or adding a configurable-root harness. They prove
-the claim state machine and time gates, **not recipient eligibility**. A nonempty
-unrelated proof is rejected in the unit suite, but no nonempty valid proof for the
-intended recipient tree could be checked because that tree was not supplied.
+**An empty proof is never a claim.** OpenZeppelin returns the leaf itself for a
+zero-length proof, so `MerkleProof.verify([], MERKLE_ROOT, MERKLE_ROOT)` is true and
+the root is a public constant. `claim` therefore reverts `InvalidProof()` for every
+empty proof, whatever the leaf; nobody can record a claim knowing only the root.
+`verifyLeaf` remains the plain OpenZeppelin call the brief specifies and still
+returns `true` for `(MERKLE_ROOT, [])`: integrators must not read that one answer
+as "claimable".
+
+Two consequences the organizer must check against the real tree:
+
+- **The tree needs at least two leaves.** A tree whose only leaf equals the root has
+  no nonempty proof, and nothing can be claimed from it. No on-chain rule could
+  tell that tree apart from the root being replayed.
+- **Internal nodes still verify.** Leaves are opaque, so the contract cannot tell a
+  leaf from an internal node. Once a genuine `(leaf, [p0, p1, ...])` is public,
+  `(hashPair(leaf, p0), [p1, ...])` verifies too and can be recorded at an unused
+  index by anyone. Closing this needs the leaf derived on chain from the
+  organizer's leaf fields (for example OpenZeppelin's double hash), which requires
+  the leaf encoding; none was supplied and none was guessed. Records are evidence
+  that the caller presented a node of the tree with a nonempty proof, not that the
+  caller is an intended recipient.
+
+No preimage of the production root is known, so no claim can succeed on the
+unmodified contract in tests. Successful claims run on the production creation code
+with only its 32-byte `MERKLE_ROOT` literal replaced by the root of a test tree
+(`test/fixtures/KnownRootDrop.sol`); a test proves the two runtimes are identical
+apart from that literal. Time gates, empty-proof and unknown-proof rejection, and
+every sweep test also run on the unmodified contract. These prove the claim logic,
+**not recipient eligibility**: the intended recipient tree was not supplied.
 
 The organizer must supply the actual tree, leaf-encoding specification and recipient
 proofs, and decide whether the specified open registry semantics meet the product
@@ -140,6 +168,8 @@ or post-deployment configuration call. An after-expiry deployment is technically
 valid but cannot accept claims.
 
 After launch, the organizer must distribute and validate the real dataset/proofs,
+confirm before the window opens that the tree behind the root has at least two
+leaves (every recipient proof is nonempty and passes `verifyLeaf`),
 confirm the on-chain owner/root/timestamps, and communicate the UTC deadline and
 open registry semantics. Integrators should use the deployed address from the
 launch handoff, the supplied ABI, and `isWindowOpen()`; the block timestamp is

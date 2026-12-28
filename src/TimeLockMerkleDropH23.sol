@@ -86,17 +86,21 @@ contract TimeLockMerkleDropH23 is ReentrancyGuard {
     }
 
     /// @notice Checks OpenZeppelin sorted-pair membership independently of time or claim state.
+    /// @dev Exactly `MerkleProof.verify`: it is true for (MERKLE_ROOT, []), which `claim` refuses.
     function verifyLeaf(bytes32 leaf, bytes32[] calldata proof) external pure returns (bool) {
         return MerkleProof.verify(proof, MERKLE_ROOT, leaf);
     }
 
     /// @notice Record a valid leaf at an unused index during the half-open claim window.
     /// @dev Error precedence is time, index, proof. Index and caller are not part of verification.
+    ///      An empty proof is never a claim: OpenZeppelin returns the leaf itself for a zero-length
+    ///      proof, so without this the public MERKLE_ROOT would pass as a "leaf" for any caller.
+    ///      `verifyLeaf` stays the plain OpenZeppelin check and still answers true for that pair.
     function claim(uint256 index, bytes32 leaf, bytes32[] calldata proof) external {
         if (block.timestamp < UNLOCK_AT) revert NotYetUnlocked();
         if (block.timestamp >= EXPIRES_AT) revert DropExpired();
         if (isClaimed(index)) revert AlreadyClaimed();
-        if (!MerkleProof.verify(proof, MERKLE_ROOT, leaf)) revert InvalidProof();
+        if (proof.length == 0 || !MerkleProof.verify(proof, MERKLE_ROOT, leaf)) revert InvalidProof();
 
         _claimedBitMap[index >> 8] |= uint256(1) << (index & 255);
         // The expiry check bounds timestamp well below type(uint64).max.

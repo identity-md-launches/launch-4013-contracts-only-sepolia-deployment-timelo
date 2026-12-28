@@ -34,10 +34,7 @@ interface IMulticall3 {
 
     function aggregate3(Call3[] calldata calls) external payable returns (Result[] memory returnData);
 
-    function aggregate3Value(Call3Value[] calldata calls)
-        external
-        payable
-        returns (Result[] memory returnData);
+    function aggregate3Value(Call3Value[] calldata calls) external payable returns (Result[] memory returnData);
 
     function blockAndAggregate(Call[] calldata calls)
         external

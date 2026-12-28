@@ -46,9 +46,30 @@ allocation. Index-only uniqueness and the absence of recipient authentication ar
 explicitly covered by the tests and README. No additional encoding, signature or
 leaf-binding rule was invented.
 
+An independent review found that the first revision accepted
+`claim(index, MERKLE_ROOT, [])` from any caller, because OpenZeppelin returns the
+leaf unchanged for a zero-length proof and the root is public. That reproduced and
+is fixed: `claim` reverts `InvalidProof()` for every empty proof, after the time
+and index checks, so the four specified errors and their order are unchanged.
+`verifyLeaf` is deliberately left as the plain OpenZeppelin call the brief
+specifies and still returns true for `(MERKLE_ROOT, [])`.
+
+Residual limits of an opaque leaf, which this contract cannot close without the
+organizer's leaf encoding: an internal node of the tree verifies with the remaining
+siblings of a published proof and can be recorded like a leaf; an accepted
+`(leaf, proof)` can be recorded by any caller at any number of unused indices, so
+a copied pending claim can take the index its holder asked for (the holder can
+still record at another index). Both are pinned by tests named
+`test_documentedLimit_*`. Consuming a leaf on first use was considered and
+rejected: without binding the leaf to `msg.sender` it would let a front-runner
+burn the holder's leaf for good. A tree whose only leaf equals the root is
+unclaimable under the empty-proof rule; the organizer must confirm the real tree
+has at least two leaves.
+
 No intended recipient tree or valid nonempty proof was supplied. The positive
-tests use the documented OpenZeppelin empty-proof/root case against the unmodified
-production contract. They provide no assurance that any organizer's recipient
+tests run the production creation code with only its root literal replaced by a
+test tree's root, and a test checks that nothing else in the runtime differs.
+They provide no assurance that any organizer's recipient
 dataset hashes to the supplied root. The organizer must resolve this dataset gap
 and the intended eligibility semantics before treating records as authenticated
 allocations. No claim data was fabricated.

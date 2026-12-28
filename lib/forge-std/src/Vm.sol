@@ -346,9 +346,7 @@ interface VmSafe {
     function createWallet(uint256 privateKey) external returns (Wallet memory wallet);
 
     /// Generates a wallet from the private key, labels the account with that name, and returns the wallet.
-    function createWallet(uint256 privateKey, string calldata walletLabel)
-        external
-        returns (Wallet memory wallet);
+    function createWallet(uint256 privateKey, string calldata walletLabel) external returns (Wallet memory wallet);
 
     /// Derive a private key from a provided mnenomic string (or mnenomic file path)
     /// at the derivation path `m/44'/60'/0'/0/{index}`.
@@ -370,12 +368,10 @@ interface VmSafe {
 
     /// Derive a private key from a provided mnenomic string (or mnenomic file path) in the specified language
     /// at `{derivationPath}{index}`.
-    function deriveKey(
-        string calldata mnemonic,
-        string calldata derivationPath,
-        uint32 index,
-        string calldata language
-    ) external pure returns (uint256 privateKey);
+    function deriveKey(string calldata mnemonic, string calldata derivationPath, uint32 index, string calldata language)
+        external
+        pure
+        returns (uint256 privateKey);
 
     /// Derives secp256r1 public key from the provided `privateKey`.
     function publicKeyP256(uint256 privateKey) external pure returns (uint256 publicKeyX, uint256 publicKeyY);
@@ -455,10 +451,7 @@ interface VmSafe {
 
     /// Gets the environment variable `name` and parses it as an array of `address`, delimited by `delim`.
     /// Reverts if the variable was not found or could not be parsed.
-    function envAddress(string calldata name, string calldata delim)
-        external
-        view
-        returns (address[] memory value);
+    function envAddress(string calldata name, string calldata delim) external view returns (address[] memory value);
 
     /// Gets the environment variable `name` and parses it as `bool`.
     /// Reverts if the variable was not found or could not be parsed.
@@ -474,10 +467,7 @@ interface VmSafe {
 
     /// Gets the environment variable `name` and parses it as an array of `bytes32`, delimited by `delim`.
     /// Reverts if the variable was not found or could not be parsed.
-    function envBytes32(string calldata name, string calldata delim)
-        external
-        view
-        returns (bytes32[] memory value);
+    function envBytes32(string calldata name, string calldata delim) external view returns (bytes32[] memory value);
 
     /// Gets the environment variable `name` and parses it as `bytes`.
     /// Reverts if the variable was not found or could not be parsed.
@@ -485,10 +475,7 @@ interface VmSafe {
 
     /// Gets the environment variable `name` and parses it as an array of `bytes`, delimited by `delim`.
     /// Reverts if the variable was not found or could not be parsed.
-    function envBytes(string calldata name, string calldata delim)
-        external
-        view
-        returns (bytes[] memory value);
+    function envBytes(string calldata name, string calldata delim) external view returns (bytes[] memory value);
 
     /// Gets the environment variable `name` and returns true if it exists, else returns false.
     function envExists(string calldata name) external view returns (bool result);
@@ -561,18 +548,12 @@ interface VmSafe {
     /// Gets the environment variable `name` and parses it as `string`.
     /// Reverts if the variable could not be parsed.
     /// Returns `defaultValue` if the variable was not found.
-    function envOr(string calldata name, string calldata defaultValue)
-        external
-        view
-        returns (string memory value);
+    function envOr(string calldata name, string calldata defaultValue) external view returns (string memory value);
 
     /// Gets the environment variable `name` and parses it as `bytes`.
     /// Reverts if the variable could not be parsed.
     /// Returns `defaultValue` if the variable was not found.
-    function envOr(string calldata name, bytes calldata defaultValue)
-        external
-        view
-        returns (bytes memory value);
+    function envOr(string calldata name, bytes calldata defaultValue) external view returns (bytes memory value);
 
     /// Gets the environment variable `name` and parses it as an array of `bool`, delimited by `delim`.
     /// Reverts if the variable could not be parsed.
@@ -604,10 +585,7 @@ interface VmSafe {
 
     /// Gets the environment variable `name` and parses it as an array of `string`, delimited by `delim`.
     /// Reverts if the variable was not found or could not be parsed.
-    function envString(string calldata name, string calldata delim)
-        external
-        view
-        returns (string[] memory value);
+    function envString(string calldata name, string calldata delim) external view returns (string[] memory value);
 
     /// Gets the environment variable `name` and parses it as `uint256`.
     /// Reverts if the variable was not found or could not be parsed.
@@ -615,10 +593,7 @@ interface VmSafe {
 
     /// Gets the environment variable `name` and parses it as an array of `uint256`, delimited by `delim`.
     /// Reverts if the variable was not found or could not be parsed.
-    function envUint(string calldata name, string calldata delim)
-        external
-        view
-        returns (uint256[] memory value);
+    function envUint(string calldata name, string calldata delim) external view returns (uint256[] memory value);
 
     /// Returns true if `forge` command was executed in given context.
     function isContext(ForgeContext context) external view returns (bool result);
@@ -629,9 +604,7 @@ interface VmSafe {
     // ======== EVM ========
 
     /// Gets all accessed reads and write slot from a `vm.record` session, for a given address.
-    function accesses(address target)
-        external
-        returns (bytes32[] memory readSlots, bytes32[] memory writeSlots);
+    function accesses(address target) external returns (bytes32[] memory readSlots, bytes32[] memory writeSlots);
 
     /// Gets the address for a given private key.
     function addr(uint256 privateKey) external pure returns (address keyAddr);
@@ -669,9 +642,7 @@ interface VmSafe {
 
     /// Gets the elements at index idx of the mapping at the given slot, for a given address. The
     /// index must be less than the length of the mapping (i.e. the number of keys in the mapping).
-    function getMappingSlotAt(address target, bytes32 mappingSlot, uint256 idx)
-        external
-        returns (bytes32 value);
+    function getMappingSlotAt(address target, bytes32 mappingSlot, uint256 idx) external returns (bytes32 value);
 
     /// Gets the nonce of an account.
     function getNonce(address account) external view returns (uint64 nonce);
@@ -769,9 +740,7 @@ interface VmSafe {
     /// Deploys a contract from an artifact file. Takes in the relative path to the json file or the path to the
     /// artifact in the form of <path>:<contract>:<version> where <contract> and <version> parts are optional.
     /// Additionally accepts `msg.value`.
-    function deployCode(string calldata artifactPath, uint256 value)
-        external
-        returns (address deployedAddress);
+    function deployCode(string calldata artifactPath, uint256 value) external returns (address deployedAddress);
 
     /// Deploys a contract from an artifact file. Takes in the relative path to the json file or the path to the
     /// artifact in the form of <path>:<contract>:<version> where <contract> and <version> parts are optional.
@@ -801,12 +770,9 @@ interface VmSafe {
     /// Deploys a contract from an artifact file, using the CREATE2 salt. Takes in the relative path to the json file or the path to the
     /// artifact in the form of <path>:<contract>:<version> where <contract> and <version> parts are optional.
     /// Additionally accepts abi-encoded constructor arguments and `msg.value`.
-    function deployCode(
-        string calldata artifactPath,
-        bytes calldata constructorArgs,
-        uint256 value,
-        bytes32 salt
-    ) external returns (address deployedAddress);
+    function deployCode(string calldata artifactPath, bytes calldata constructorArgs, uint256 value, bytes32 salt)
+        external
+        returns (address deployedAddress);
 
     /// Returns true if the given path points to an existing entity, else returns false.
     function exists(string calldata path) external view returns (bool result);
@@ -821,10 +787,7 @@ interface VmSafe {
     function getArtifactPathByCode(bytes calldata code) external view returns (string memory path);
 
     /// Gets the artifact path from deployed code (aka. runtime code).
-    function getArtifactPathByDeployedCode(bytes calldata deployedCode)
-        external
-        view
-        returns (string memory path);
+    function getArtifactPathByDeployedCode(bytes calldata deployedCode) external view returns (string memory path);
 
     /// Returns the most recent broadcast for the given contract on `chainId` matching `txType`.
     /// For example:
@@ -855,10 +818,7 @@ interface VmSafe {
 
     /// Gets the deployed bytecode from an artifact file. Takes in the relative path to the json file or the path to the
     /// artifact in the form of <path>:<contract>:<version> where <contract> and <version> parts are optional.
-    function getDeployedCode(string calldata artifactPath)
-        external
-        view
-        returns (bytes memory runtimeBytecode);
+    function getDeployedCode(string calldata artifactPath) external view returns (bytes memory runtimeBytecode);
 
     /// Returns the most recent deployment for the current `chainId`.
     function getDeployment(string calldata contractName) external view returns (address deployedAddress);
@@ -983,10 +943,7 @@ interface VmSafe {
     function parseJsonBool(string calldata json, string calldata key) external pure returns (bool);
 
     /// Parses a string of JSON data at `key` and coerces it to `bool[]`.
-    function parseJsonBoolArray(string calldata json, string calldata key)
-        external
-        pure
-        returns (bool[] memory);
+    function parseJsonBoolArray(string calldata json, string calldata key) external pure returns (bool[] memory);
 
     /// Parses a string of JSON data at `key` and coerces it to `bytes`.
     function parseJsonBytes(string calldata json, string calldata key) external pure returns (bytes memory);
@@ -1001,34 +958,22 @@ interface VmSafe {
         returns (bytes32[] memory);
 
     /// Parses a string of JSON data at `key` and coerces it to `bytes[]`.
-    function parseJsonBytesArray(string calldata json, string calldata key)
-        external
-        pure
-        returns (bytes[] memory);
+    function parseJsonBytesArray(string calldata json, string calldata key) external pure returns (bytes[] memory);
 
     /// Parses a string of JSON data at `key` and coerces it to `int256`.
     function parseJsonInt(string calldata json, string calldata key) external pure returns (int256);
 
     /// Parses a string of JSON data at `key` and coerces it to `int256[]`.
-    function parseJsonIntArray(string calldata json, string calldata key)
-        external
-        pure
-        returns (int256[] memory);
+    function parseJsonIntArray(string calldata json, string calldata key) external pure returns (int256[] memory);
 
     /// Returns an array of all the keys in a JSON object.
-    function parseJsonKeys(string calldata json, string calldata key)
-        external
-        pure
-        returns (string[] memory keys);
+    function parseJsonKeys(string calldata json, string calldata key) external pure returns (string[] memory keys);
 
     /// Parses a string of JSON data at `key` and coerces it to `string`.
     function parseJsonString(string calldata json, string calldata key) external pure returns (string memory);
 
     /// Parses a string of JSON data at `key` and coerces it to `string[]`.
-    function parseJsonStringArray(string calldata json, string calldata key)
-        external
-        pure
-        returns (string[] memory);
+    function parseJsonStringArray(string calldata json, string calldata key) external pure returns (string[] memory);
 
     /// Parses a string of JSON data at `key` and coerces it to type array corresponding to `typeDescription`.
     function parseJsonTypeArray(string calldata json, string calldata key, string calldata typeDescription)
@@ -1052,19 +997,13 @@ interface VmSafe {
     function parseJsonUint(string calldata json, string calldata key) external pure returns (uint256);
 
     /// Parses a string of JSON data at `key` and coerces it to `uint256[]`.
-    function parseJsonUintArray(string calldata json, string calldata key)
-        external
-        pure
-        returns (uint256[] memory);
+    function parseJsonUintArray(string calldata json, string calldata key) external pure returns (uint256[] memory);
 
     /// ABI-encodes a JSON object.
     function parseJson(string calldata json) external pure returns (bytes memory abiEncodedData);
 
     /// ABI-encodes a JSON object at `key`.
-    function parseJson(string calldata json, string calldata key)
-        external
-        pure
-        returns (bytes memory abiEncodedData);
+    function parseJson(string calldata json, string calldata key) external pure returns (bytes memory abiEncodedData);
 
     /// See `serializeJson`.
     function serializeAddress(string calldata objectKey, string calldata valueKey, address value)
@@ -1118,9 +1057,7 @@ interface VmSafe {
 
     /// Serializes a key and value to a JSON object stored in-memory that can be later written to a file.
     /// Returns the stringified version of the specific JSON file up to that moment.
-    function serializeJson(string calldata objectKey, string calldata value)
-        external
-        returns (string memory json);
+    function serializeJson(string calldata objectKey, string calldata value) external returns (string memory json);
 
     /// See `serializeJson`.
     function serializeJsonType(string calldata typeDescription, bytes calldata value)
@@ -1274,10 +1211,7 @@ interface VmSafe {
         returns (string memory output);
 
     /// Splits the given `string` into an array of strings divided by the `delimiter`.
-    function split(string calldata input, string calldata delimiter)
-        external
-        pure
-        returns (string[] memory outputs);
+    function split(string calldata input, string calldata delimiter) external pure returns (string[] memory outputs);
 
     /// Converts the given `string` value to Lowercase.
     function toLowercase(string calldata input) external pure returns (string memory output);
@@ -1310,9 +1244,7 @@ interface VmSafe {
 
     /// Compares two `uint256` values. Expects difference to be less than or equal to `maxDelta`.
     /// Formats values with decimals in failure message.
-    function assertApproxEqAbsDecimal(uint256 left, uint256 right, uint256 maxDelta, uint256 decimals)
-        external
-        pure;
+    function assertApproxEqAbsDecimal(uint256 left, uint256 right, uint256 maxDelta, uint256 decimals) external pure;
 
     /// Compares two `uint256` values. Expects difference to be less than or equal to `maxDelta`.
     /// Formats values with decimals in failure message. Includes error message into revert string on failure.
@@ -1326,9 +1258,7 @@ interface VmSafe {
 
     /// Compares two `int256` values. Expects difference to be less than or equal to `maxDelta`.
     /// Formats values with decimals in failure message.
-    function assertApproxEqAbsDecimal(int256 left, int256 right, uint256 maxDelta, uint256 decimals)
-        external
-        pure;
+    function assertApproxEqAbsDecimal(int256 left, int256 right, uint256 maxDelta, uint256 decimals) external pure;
 
     /// Compares two `int256` values. Expects difference to be less than or equal to `maxDelta`.
     /// Formats values with decimals in failure message. Includes error message into revert string on failure.
@@ -1345,18 +1275,14 @@ interface VmSafe {
 
     /// Compares two `uint256` values. Expects difference to be less than or equal to `maxDelta`.
     /// Includes error message into revert string on failure.
-    function assertApproxEqAbs(uint256 left, uint256 right, uint256 maxDelta, string calldata error)
-        external
-        pure;
+    function assertApproxEqAbs(uint256 left, uint256 right, uint256 maxDelta, string calldata error) external pure;
 
     /// Compares two `int256` values. Expects difference to be less than or equal to `maxDelta`.
     function assertApproxEqAbs(int256 left, int256 right, uint256 maxDelta) external pure;
 
     /// Compares two `int256` values. Expects difference to be less than or equal to `maxDelta`.
     /// Includes error message into revert string on failure.
-    function assertApproxEqAbs(int256 left, int256 right, uint256 maxDelta, string calldata error)
-        external
-        pure;
+    function assertApproxEqAbs(int256 left, int256 right, uint256 maxDelta, string calldata error) external pure;
 
     /// Compares two `uint256` values. Expects relative difference in percents to be less than or equal to `maxPercentDelta`.
     /// `maxPercentDelta` is an 18 decimal fixed point number, where 1e18 == 100%
@@ -1421,9 +1347,7 @@ interface VmSafe {
 
     /// Asserts that two `uint256` values are equal, formatting them with decimals in failure message.
     /// Includes error message into revert string on failure.
-    function assertEqDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error)
-        external
-        pure;
+    function assertEqDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
 
     /// Asserts that two `int256` values are equal, formatting them with decimals in failure message.
     function assertEqDecimal(int256 left, int256 right, uint256 decimals) external pure;
@@ -1528,9 +1452,7 @@ interface VmSafe {
 
     /// Compares two `uint256` values. Expects first value to be greater than or equal to second.
     /// Formats values with decimals in failure message. Includes error message into revert string on failure.
-    function assertGeDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error)
-        external
-        pure;
+    function assertGeDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
 
     /// Compares two `int256` values. Expects first value to be greater than or equal to second.
     /// Formats values with decimals in failure message.
@@ -1560,9 +1482,7 @@ interface VmSafe {
 
     /// Compares two `uint256` values. Expects first value to be greater than second.
     /// Formats values with decimals in failure message. Includes error message into revert string on failure.
-    function assertGtDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error)
-        external
-        pure;
+    function assertGtDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
 
     /// Compares two `int256` values. Expects first value to be greater than second.
     /// Formats values with decimals in failure message.
@@ -1592,9 +1512,7 @@ interface VmSafe {
 
     /// Compares two `uint256` values. Expects first value to be less than or equal to second.
     /// Formats values with decimals in failure message. Includes error message into revert string on failure.
-    function assertLeDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error)
-        external
-        pure;
+    function assertLeDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
 
     /// Compares two `int256` values. Expects first value to be less than or equal to second.
     /// Formats values with decimals in failure message.
@@ -1624,9 +1542,7 @@ interface VmSafe {
 
     /// Compares two `uint256` values. Expects first value to be less than second.
     /// Formats values with decimals in failure message. Includes error message into revert string on failure.
-    function assertLtDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error)
-        external
-        pure;
+    function assertLtDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
 
     /// Compares two `int256` values. Expects first value to be less than second.
     /// Formats values with decimals in failure message.
@@ -1655,18 +1571,14 @@ interface VmSafe {
 
     /// Asserts that two `uint256` values are not equal, formatting them with decimals in failure message.
     /// Includes error message into revert string on failure.
-    function assertNotEqDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error)
-        external
-        pure;
+    function assertNotEqDecimal(uint256 left, uint256 right, uint256 decimals, string calldata error) external pure;
 
     /// Asserts that two `int256` values are not equal, formatting them with decimals in failure message.
     function assertNotEqDecimal(int256 left, int256 right, uint256 decimals) external pure;
 
     /// Asserts that two `int256` values are not equal, formatting them with decimals in failure message.
     /// Includes error message into revert string on failure.
-    function assertNotEqDecimal(int256 left, int256 right, uint256 decimals, string calldata error)
-        external
-        pure;
+    function assertNotEqDecimal(int256 left, int256 right, uint256 decimals, string calldata error) external pure;
 
     /// Asserts that two `bool` values are not equal.
     function assertNotEq(bool left, bool right) external pure;
@@ -1696,9 +1608,7 @@ interface VmSafe {
     function assertNotEq(uint256[] calldata left, uint256[] calldata right) external pure;
 
     /// Asserts that two arrays of `uint256` values are not equal and includes error message into revert string on failure.
-    function assertNotEq(uint256[] calldata left, uint256[] calldata right, string calldata error)
-        external
-        pure;
+    function assertNotEq(uint256[] calldata left, uint256[] calldata right, string calldata error) external pure;
 
     /// Asserts that two arrays of `int256` values are not equal.
     function assertNotEq(int256[] calldata left, int256[] calldata right) external pure;
@@ -1713,17 +1623,13 @@ interface VmSafe {
     function assertNotEq(address[] calldata left, address[] calldata right) external pure;
 
     /// Asserts that two arrays of `address` values are not equal and includes error message into revert string on failure.
-    function assertNotEq(address[] calldata left, address[] calldata right, string calldata error)
-        external
-        pure;
+    function assertNotEq(address[] calldata left, address[] calldata right, string calldata error) external pure;
 
     /// Asserts that two arrays of `bytes32` values are not equal.
     function assertNotEq(bytes32[] calldata left, bytes32[] calldata right) external pure;
 
     /// Asserts that two arrays of `bytes32` values are not equal and includes error message into revert string on failure.
-    function assertNotEq(bytes32[] calldata left, bytes32[] calldata right, string calldata error)
-        external
-        pure;
+    function assertNotEq(bytes32[] calldata left, bytes32[] calldata right, string calldata error) external pure;
 
     /// Asserts that two arrays of `string` values are not equal.
     function assertNotEq(string[] calldata left, string[] calldata right) external pure;
@@ -1842,10 +1748,7 @@ interface VmSafe {
     function parseTomlBool(string calldata toml, string calldata key) external pure returns (bool);
 
     /// Parses a string of TOML data at `key` and coerces it to `bool[]`.
-    function parseTomlBoolArray(string calldata toml, string calldata key)
-        external
-        pure
-        returns (bool[] memory);
+    function parseTomlBoolArray(string calldata toml, string calldata key) external pure returns (bool[] memory);
 
     /// Parses a string of TOML data at `key` and coerces it to `bytes`.
     function parseTomlBytes(string calldata toml, string calldata key) external pure returns (bytes memory);
@@ -1860,34 +1763,22 @@ interface VmSafe {
         returns (bytes32[] memory);
 
     /// Parses a string of TOML data at `key` and coerces it to `bytes[]`.
-    function parseTomlBytesArray(string calldata toml, string calldata key)
-        external
-        pure
-        returns (bytes[] memory);
+    function parseTomlBytesArray(string calldata toml, string calldata key) external pure returns (bytes[] memory);
 
     /// Parses a string of TOML data at `key` and coerces it to `int256`.
     function parseTomlInt(string calldata toml, string calldata key) external pure returns (int256);
 
     /// Parses a string of TOML data at `key` and coerces it to `int256[]`.
-    function parseTomlIntArray(string calldata toml, string calldata key)
-        external
-        pure
-        returns (int256[] memory);
+    function parseTomlIntArray(string calldata toml, string calldata key) external pure returns (int256[] memory);
 
     /// Returns an array of all the keys in a TOML table.
-    function parseTomlKeys(string calldata toml, string calldata key)
-        external
-        pure
-        returns (string[] memory keys);
+    function parseTomlKeys(string calldata toml, string calldata key) external pure returns (string[] memory keys);
 
     /// Parses a string of TOML data at `key` and coerces it to `string`.
     function parseTomlString(string calldata toml, string calldata key) external pure returns (string memory);
 
     /// Parses a string of TOML data at `key` and coerces it to `string[]`.
-    function parseTomlStringArray(string calldata toml, string calldata key)
-        external
-        pure
-        returns (string[] memory);
+    function parseTomlStringArray(string calldata toml, string calldata key) external pure returns (string[] memory);
 
     /// Parses a string of TOML data at `key` and coerces it to type array corresponding to `typeDescription`.
     function parseTomlTypeArray(string calldata toml, string calldata key, string calldata typeDescription)
@@ -1911,19 +1802,13 @@ interface VmSafe {
     function parseTomlUint(string calldata toml, string calldata key) external pure returns (uint256);
 
     /// Parses a string of TOML data at `key` and coerces it to `uint256[]`.
-    function parseTomlUintArray(string calldata toml, string calldata key)
-        external
-        pure
-        returns (uint256[] memory);
+    function parseTomlUintArray(string calldata toml, string calldata key) external pure returns (uint256[] memory);
 
     /// ABI-encodes a TOML table.
     function parseToml(string calldata toml) external pure returns (bytes memory abiEncodedData);
 
     /// ABI-encodes a TOML table at `key`.
-    function parseToml(string calldata toml, string calldata key)
-        external
-        pure
-        returns (bytes memory abiEncodedData);
+    function parseToml(string calldata toml, string calldata key) external pure returns (bytes memory abiEncodedData);
 
     /// Takes serialized JSON, converts to TOML and write a serialized TOML to a file.
     function writeToml(string calldata json, string calldata path) external;
@@ -2075,9 +1960,7 @@ interface Vm is VmSafe {
     function createSelectFork(string calldata urlOrAlias) external returns (uint256 forkId);
 
     /// Creates and also selects a new fork with the given endpoint and block and returns the identifier of the fork.
-    function createSelectFork(string calldata urlOrAlias, uint256 blockNumber)
-        external
-        returns (uint256 forkId);
+    function createSelectFork(string calldata urlOrAlias, uint256 blockNumber) external returns (uint256 forkId);
 
     /// Creates and also selects new fork with the given endpoint and at the block the given transaction was mined in,
     /// replays all transaction mined in the block before the transaction, returns the identifier of the fork.
@@ -2156,8 +2039,7 @@ interface Vm is VmSafe {
 
     /// Mocks a call to an address with a specific `msg.value`, returning specified data.
     /// Calldata match takes precedence over `msg.value` in case of ambiguity.
-    function mockCall(address callee, uint256 msgValue, bytes calldata data, bytes calldata returnData)
-        external;
+    function mockCall(address callee, uint256 msgValue, bytes calldata data, bytes calldata returnData) external;
 
     /// Mocks a call to an address, returning specified data.
     /// Calldata can either be strict or a partial match, e.g. if you only
@@ -2175,8 +2057,7 @@ interface Vm is VmSafe {
     function mockCalls(address callee, bytes calldata data, bytes[] calldata returnData) external;
 
     /// Mocks multiple calls to an address with a specific `msg.value`, returning specified data for each call.
-    function mockCalls(address callee, uint256 msgValue, bytes calldata data, bytes[] calldata returnData)
-        external;
+    function mockCalls(address callee, uint256 msgValue, bytes calldata data, bytes[] calldata returnData) external;
 
     /// Whenever a call is made to `callee` with calldata `data`, this cheatcode instead calls
     /// `target` with the same calldata. This functionality is similar to a delegate call made to
@@ -2270,9 +2151,7 @@ interface Vm is VmSafe {
     function snapshotGasLastCall(string calldata name) external returns (uint256 gasUsed);
 
     /// Snapshot capture the gas usage of the last call by name in a group from the callee perspective.
-    function snapshotGasLastCall(string calldata group, string calldata name)
-        external
-        returns (uint256 gasUsed);
+    function snapshotGasLastCall(string calldata group, string calldata name) external returns (uint256 gasUsed);
 
     /// Snapshot the current state of the evm.
     /// Returns the ID of the snapshot that was created.
@@ -2357,13 +2236,8 @@ interface Vm is VmSafe {
     function expectCallMinGas(address callee, uint256 msgValue, uint64 minGas, bytes calldata data) external;
 
     /// Expect given number of calls to an address with the specified `msg.value` and calldata, and a *minimum* amount of gas.
-    function expectCallMinGas(
-        address callee,
-        uint256 msgValue,
-        uint64 minGas,
-        bytes calldata data,
-        uint64 count
-    ) external;
+    function expectCallMinGas(address callee, uint256 msgValue, uint64 minGas, bytes calldata data, uint64 count)
+        external;
 
     /// Expects a call to an address with the specified calldata.
     /// Calldata can either be a strict or a partial match.
@@ -2382,8 +2256,7 @@ interface Vm is VmSafe {
     function expectCall(address callee, uint256 msgValue, uint64 gas, bytes calldata data) external;
 
     /// Expects given number of calls to an address with the specified `msg.value`, gas, and calldata.
-    function expectCall(address callee, uint256 msgValue, uint64 gas, bytes calldata data, uint64 count)
-        external;
+    function expectCall(address callee, uint256 msgValue, uint64 gas, bytes calldata data, uint64 count) external;
 
     /// Expects the deployment of the specified bytecode by the specified address using the CREATE opcode
     function expectCreate(bytes calldata bytecode, address deployer) external;
@@ -2394,13 +2267,8 @@ interface Vm is VmSafe {
     /// Prepare an expected anonymous log with (bool checkTopic1, bool checkTopic2, bool checkTopic3, bool checkData.).
     /// Call this function, then emit an anonymous event, then call a function. Internally after the call, we check if
     /// logs were emitted in the expected order with the expected topics and data (as specified by the booleans).
-    function expectEmitAnonymous(
-        bool checkTopic0,
-        bool checkTopic1,
-        bool checkTopic2,
-        bool checkTopic3,
-        bool checkData
-    ) external;
+    function expectEmitAnonymous(bool checkTopic0, bool checkTopic1, bool checkTopic2, bool checkTopic3, bool checkData)
+        external;
 
     /// Same as the previous method, but also checks supplied address against emitting contract.
     function expectEmitAnonymous(
@@ -2438,8 +2306,7 @@ interface Vm is VmSafe {
     function expectEmit(address emitter) external;
 
     /// Expect a given number of logs with the provided topics.
-    function expectEmit(bool checkTopic1, bool checkTopic2, bool checkTopic3, bool checkData, uint64 count)
-        external;
+    function expectEmit(bool checkTopic1, bool checkTopic2, bool checkTopic3, bool checkData, uint64 count) external;
 
     /// Expect a given number of logs from a specific emitter with the provided topics.
     function expectEmit(
