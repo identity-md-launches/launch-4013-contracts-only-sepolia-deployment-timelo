@@ -44,7 +44,7 @@ contract TimeLockMerkleDropH23ProofsTest is Test {
     }
 
     function test_everyLeafOfEverySmallTreeClaimsWithItsOwnProof() public {
-        for (uint256 size = 1; size <= 9; ++size) {
+        for (uint256 size = 2; size <= 9; ++size) {
             bytes32[] memory leaves = _leaves(size, size);
             TimeLockMerkleDropH23 drop = KnownRootDrop.deploy(MerkleTrees.root(leaves));
             for (uint256 i; i < size; ++i) {
@@ -145,6 +145,27 @@ contract TimeLockMerkleDropH23ProofsTest is Test {
         }
     }
 
+    /// @dev The root is public, and OpenZeppelin alone accepts it with an empty proof. Knowing only the
+    ///      root must not be enough to record a claim, for anyone, at any index or moment of the window.
+    function testFuzz_thePublicRootIsNotAClaim(address caller, uint256 index, uint256 at) public {
+        vm.warp(bound(at, UNLOCK, EXPIRY - 1));
+        bytes32[] memory leaves = _leaves(8, 5);
+        TimeLockMerkleDropH23[2] memory drops = [launch, KnownRootDrop.deploy(MerkleTrees.root(leaves))];
+        for (uint256 i; i < drops.length; ++i) {
+            bytes32 root = drops[i].MERKLE_ROOT();
+            vm.expectRevert(TimeLockMerkleDropH23.InvalidProof.selector);
+            vm.prank(caller);
+            drops[i].claim(index, root, new bytes32[](0));
+            assertFalse(drops[i].isClaimed(index));
+            (address claimant,,) = drops[i].claimRecord(index);
+            assertEq(claimant, address(0));
+        }
+        // The refused attempts used nothing up.
+        vm.prank(caller);
+        drops[1].claim(index, leaves[2], MerkleTrees.proof(leaves, 2));
+        assertTrue(drops[1].isClaimed(index));
+    }
+
     function test_zeroLeafAndVeryLongProofFailCleanly() public {
         _expectInvalid(launch, 0, bytes32(0), new bytes32[](0));
         _expectInvalid(launch, 0, bytes32(0), new bytes32[](1));
@@ -154,7 +175,7 @@ contract TimeLockMerkleDropH23ProofsTest is Test {
     function testFuzz_validProofsFromAnyTreeClaim(uint256 salt, uint256 size, uint256 position, uint256 index)
         public
     {
-        size = bound(size, 1, 40);
+        size = bound(size, 2, 40); // a single leaf is its own root and has no proof
         position = bound(position, 0, size - 1);
         bytes32[] memory leaves = _leaves(size, salt);
         TimeLockMerkleDropH23 drop = KnownRootDrop.deploy(MerkleTrees.root(leaves));

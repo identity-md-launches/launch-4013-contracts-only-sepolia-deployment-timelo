@@ -96,16 +96,26 @@ contract DropHandler is Test {
         time = next;
     }
 
+    /// @dev A leaf handed over without a proof (the launch root itself) must be refused like a forgery.
     function claimValid(uint256 actorSeed, uint256 indexSeed, uint256 leafSeed) public {
         uint256 i = leafSeed % _leaves.length;
-        _claim(_actor(actorSeed), indices[indexSeed % indices.length], _leaves[i], _proofs[i], true);
+        _claim(
+            _actor(actorSeed),
+            indices[indexSeed % indices.length],
+            _leaves[i],
+            _proofs[i],
+            _proofs[i].length != 0
+        );
     }
 
     function claimForged(uint256 actorSeed, uint256 indexSeed, uint256 leafSeed, uint256 junk) external {
         uint256 i = leafSeed % _leaves.length;
         bytes32 leaf = _leaves[i];
         bytes32[] memory proof = _proofs[i];
-        if (junk % 2 == 0) {
+        if (junk % 3 == 0) {
+            leaf = drop.MERKLE_ROOT();
+            proof = new bytes32[](0);
+        } else if (junk % 3 == 1) {
             leaf = keccak256(abi.encode("forged leaf", junk));
         } else {
             bytes32[] memory longer = new bytes32[](proof.length + 1);

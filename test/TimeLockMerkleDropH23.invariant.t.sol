@@ -15,6 +15,9 @@ abstract contract DropInvariants is Test {
     DropHandler internal handler;
     bytes32 internal root;
 
+    /// @dev Whether the handler was given proofs that `claim` must accept.
+    function _claimable() internal pure virtual returns (bool);
+
     function _start(TimeLockMerkleDropH23 drop_, bytes32[] memory leaves, bytes32[][] memory proofs)
         internal
     {
@@ -108,12 +111,12 @@ abstract contract DropInvariants is Test {
             handler.claimForged(i, i, i, i);
             handler.claimValid(i, i, i);
         }
-        assertEq(handler.claims(), 15);
+        assertEq(handler.claims(), _claimable() ? 15 : 0);
         handler.claimValid(1, 0, 1);
         handler.passTime(0, 0);
         assertEq(handler.time(), EXPIRY - 1);
         handler.claimValid(2, 15, 3);
-        assertEq(handler.claims(), 16);
+        assertEq(handler.claims(), _claimable() ? 16 : 0);
         handler.sweep(0, 0);
         assertEq(handler.sweeps(), 0);
         handler.passTime(0, 0);
@@ -133,8 +136,8 @@ abstract contract DropInvariants is Test {
     }
 }
 
-/// @notice The unmodified launch contract. No leaves of its root are known, so valid claims use the one
-///         input its verifier is known to accept: the root itself with an empty proof.
+/// @notice The unmodified launch contract. No leaves of its root are known, so no sequence of calls may
+///         record a claim, least of all one that offers the public root with an empty proof.
 /// forge-config: default.invariant.runs = 256
 /// forge-config: default.invariant.depth = 256
 contract LaunchDropInvariantTest is DropInvariants {
@@ -142,6 +145,14 @@ contract LaunchDropInvariantTest is DropInvariants {
         bytes32[] memory leaves = new bytes32[](1);
         leaves[0] = KnownRootDrop.LAUNCH_ROOT;
         _start(new TimeLockMerkleDropH23(), leaves, new bytes32[][](1));
+    }
+
+    function _claimable() internal pure override returns (bool) {
+        return false;
+    }
+
+    function invariant_nothingIsClaimedWithoutAProof() public view {
+        assertEq(handler.claims(), 0);
     }
 }
 
@@ -159,5 +170,9 @@ contract KnownRootDropInvariantTest is DropInvariants {
             proofs[i] = MerkleTrees.proof(leaves, i);
         }
         _start(KnownRootDrop.deploy(MerkleTrees.root(leaves)), leaves, proofs);
+    }
+
+    function _claimable() internal pure override returns (bool) {
+        return true;
     }
 }

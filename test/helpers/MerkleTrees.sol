@@ -42,7 +42,8 @@ library MerkleTrees {
     }
 }
 
-/// @dev No leaves are known for the launch's fixed root, so no nonempty proof can succeed against it.
+/// @dev No leaves are known for the launch's fixed root and `claim` refuses an empty proof, so no claim
+///      a test can build succeeds against it.
 ///      To run the claim path with real proofs, this deploys the production creation code with only the
 ///      32 bytes of the MERKLE_ROOT constant replaced by a root the test knows the leaves of.
 library KnownRootDrop {

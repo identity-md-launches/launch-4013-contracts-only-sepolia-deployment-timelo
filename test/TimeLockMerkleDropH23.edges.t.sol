@@ -13,19 +13,30 @@ import {RejectingReceiver, ReturningReceiver} from "./fixtures/SweepReceivers.so
 contract TimeLockMerkleDropH23EdgesTest is WalletGas {
     uint256 private constant UNLOCK = 1_798_732_800;
     uint256 private constant EXPIRY = 1_798_819_200;
-    bytes32 private constant ROOT = KnownRootDrop.LAUNCH_ROOT;
     address private constant OWNER = 0x293a101C65A367263141E0F354f1c6fCD190CEf3;
 
+    /// @dev The production bytecode with only the root swapped for one whose leaves are known: an empty
+    ///      proof is refused, so nothing a test can build is claimable on the launch root itself.
     TimeLockMerkleDropH23 private drop;
+    bytes32 private treeRoot;
+    bytes32 private member;
+    bytes32[] private proof;
     address private alice = makeAddr("test-only Alice");
     address private bob = makeAddr("test-only Bob");
 
     function setUp() public {
-        drop = new TimeLockMerkleDropH23();
+        bytes32[] memory leaves = new bytes32[](8);
+        for (uint256 i; i < leaves.length; ++i) {
+            leaves[i] = keccak256(bytes.concat(keccak256(abi.encode("test-only edge leaf", i))));
+        }
+        treeRoot = MerkleTrees.root(leaves);
+        drop = KnownRootDrop.deploy(treeRoot);
+        member = leaves[5];
+        proof = MerkleTrees.proof(leaves, 5);
     }
 
     function _claimData(uint256 index) private view returns (bytes memory) {
-        return abi.encodeCall(drop.claim, (index, ROOT, new bytes32[](0)));
+        return abi.encodeCall(drop.claim, (index, member, proof));
     }
 
     function _sweepData(address to) private view returns (bytes memory) {
@@ -38,7 +49,7 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
         vm.warp(UNLOCK);
         assertSameAtWalletGas(alice, address(drop), _claimData(23));
         // Again in a bitmap word that is already in use, which costs less.
-        drop.claim(24, ROOT, new bytes32[](0));
+        drop.claim(24, member, proof);
         assertSameAtWalletGas(alice, address(drop), _claimData(23));
     }
 
@@ -95,7 +106,7 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
         (address claimant, bytes32 leaf, uint64 at) = drop.claimRecord(23);
         assertEq(drop.isClaimed(23), ok);
         assertEq(claimant, ok ? alice : address(0));
-        assertEq(leaf, ok ? ROOT : bytes32(0));
+        assertEq(leaf, ok ? member : bytes32(0));
         assertEq(at, ok ? UNLOCK : 0);
     }
 
@@ -105,7 +116,7 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
         ClaimForwarder forwarder = new ClaimForwarder();
         vm.warp(UNLOCK);
         vm.prank(alice, alice);
-        forwarder.claim(drop, 5, ROOT, new bytes32[](0));
+        forwarder.claim(drop, 5, member, proof);
         (address claimant,,) = drop.claimRecord(5);
         assertEq(claimant, address(forwarder));
     }
@@ -114,13 +125,15 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
         vm.startPrank(OWNER);
         vm.warp(UNLOCK - 1);
         vm.expectRevert(TimeLockMerkleDropH23.NotYetUnlocked.selector);
-        drop.claim(1, ROOT, new bytes32[](0));
+        drop.claim(1, member, proof);
         vm.warp(UNLOCK);
         vm.expectRevert(TimeLockMerkleDropH23.InvalidProof.selector);
-        drop.claim(1, bytes32(uint256(1)), new bytes32[](0));
+        drop.claim(1, bytes32(uint256(1)), proof);
+        vm.expectRevert(TimeLockMerkleDropH23.InvalidProof.selector);
+        drop.claim(1, treeRoot, new bytes32[](0));
         vm.warp(EXPIRY);
         vm.expectRevert(TimeLockMerkleDropH23.DropExpired.selector);
-        drop.claim(1, ROOT, new bytes32[](0));
+        drop.claim(1, member, proof);
         vm.stopPrank();
     }
 
@@ -128,7 +141,7 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
         vm.warp(EXPIRY - 1);
         vm.recordLogs();
         vm.prank(alice);
-        drop.claim(type(uint256).max, ROOT, new bytes32[](0));
+        drop.claim(type(uint256).max, member, proof);
         Vm.Log[] memory logs = vm.getRecordedLogs();
         assertEq(logs.length, 1);
         assertEq(logs[0].emitter, address(drop));
@@ -137,26 +150,28 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
         assertEq(uint256(logs[0].topics[1]), 23);
         assertEq(uint256(logs[0].topics[2]), type(uint256).max);
         assertEq(logs[0].topics[3], bytes32(uint256(uint160(alice))));
-        assertEq(logs[0].data, abi.encode(ROOT, uint64(EXPIRY - 1)));
+        assertEq(logs[0].data, abi.encode(member, uint64(EXPIRY - 1)));
     }
 
     function test_failedClaimsWriteNothing() public {
         vm.warp(UNLOCK);
-        drop.claim(23, ROOT, new bytes32[](0));
-        uint256[4] memory times = [UNLOCK - 1, UNLOCK, UNLOCK, EXPIRY];
-        bytes32[4] memory leaves = [ROOT, ROOT, bytes32(uint256(7)), ROOT];
-        uint256[4] memory indices = [uint256(1), 23, 1, 1];
-        bytes4[4] memory errors = [
+        drop.claim(23, member, proof);
+        uint256[5] memory times = [UNLOCK - 1, UNLOCK, UNLOCK, UNLOCK, EXPIRY];
+        bytes32[5] memory leaves = [member, member, bytes32(uint256(7)), treeRoot, member];
+        bytes32[][5] memory proofs = [proof, proof, proof, new bytes32[](0), proof];
+        uint256[5] memory indices = [uint256(1), 23, 1, 1, 1];
+        bytes4[5] memory errors = [
             TimeLockMerkleDropH23.NotYetUnlocked.selector,
             TimeLockMerkleDropH23.AlreadyClaimed.selector,
             TimeLockMerkleDropH23.InvalidProof.selector,
+            TimeLockMerkleDropH23.InvalidProof.selector,
             TimeLockMerkleDropH23.DropExpired.selector
         ];
-        for (uint256 i; i < 4; ++i) {
+        for (uint256 i; i < times.length; ++i) {
             vm.warp(times[i]);
             vm.record();
             (bool ok, bytes memory result) =
-                address(drop).call(abi.encodeCall(drop.claim, (indices[i], leaves[i], new bytes32[](0))));
+                address(drop).call(abi.encodeCall(drop.claim, (indices[i], leaves[i], proofs[i])));
             (, bytes32[] memory writes) = vm.accesses(address(drop));
             assertFalse(ok);
             assertEq(result, abi.encodeWithSelector(errors[i]));
@@ -169,10 +184,10 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
         bytes4 selector = drop.claim.selector;
         bytes[5] memory calls = [
             abi.encodePacked(selector),
-            abi.encodeWithSelector(selector, uint256(23), ROOT), // no proof offset
-            abi.encodeWithSelector(selector, uint256(23), ROOT, uint256(0x60)), // no proof length
-            abi.encodeWithSelector(selector, uint256(23), ROOT, uint256(0x60), uint256(1)), // missing element
-            abi.encodeWithSelector(selector, uint256(23), ROOT, uint256(0x60), type(uint256).max)
+            abi.encodeWithSelector(selector, uint256(23), member), // no proof offset
+            abi.encodeWithSelector(selector, uint256(23), member, uint256(0x60)), // no proof length
+            abi.encodeWithSelector(selector, uint256(23), member, uint256(0x60), uint256(1)), // missing element
+            abi.encodeWithSelector(selector, uint256(23), member, uint256(0x60), type(uint256).max)
         ];
         for (uint256 i; i < calls.length; ++i) {
             (bool ok,) = address(drop).call(calls[i]);
@@ -259,7 +274,7 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
     }
 
     function test_recipientCannotReenterAnything() public {
-        ProbingReceiver receiver = new ProbingReceiver(drop, ROOT);
+        ProbingReceiver receiver = new ProbingReceiver(drop, member);
         vm.deal(address(drop), 2 ether);
         vm.warp(EXPIRY);
         vm.prank(OWNER);
@@ -300,7 +315,7 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
         at = bound(at, UNLOCK, EXPIRY - 1);
         vm.warp(at);
         vm.prank(alice);
-        drop.claim(index, ROOT, new bytes32[](0));
+        drop.claim(index, member, proof);
         vm.deal(address(drop), amount);
         vm.warp(EXPIRY);
         vm.prank(OWNER);
@@ -308,10 +323,10 @@ contract TimeLockMerkleDropH23EdgesTest is WalletGas {
         assertTrue(drop.isClaimed(index));
         (address claimant, bytes32 leaf, uint64 claimedAt) = drop.claimRecord(index);
         assertEq(claimant, alice);
-        assertEq(leaf, ROOT);
+        assertEq(leaf, member);
         assertEq(claimedAt, at);
         assertEq(bob.balance, amount);
         vm.expectRevert(TimeLockMerkleDropH23.DropExpired.selector);
-        drop.claim(index, ROOT, new bytes32[](0));
+        drop.claim(index, member, proof);
     }
 }
